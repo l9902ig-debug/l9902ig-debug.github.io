@@ -243,43 +243,14 @@
       justify-content: center;
       margin-bottom: 16px;
       position: relative;
-      cursor: pointer;
       box-shadow: 0 10px 25px rgba(0,0,0,0.25);
     }
     .avatar-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: none;
-    }
-    .avatar-placeholder {
-      color: var(--graphite);
-      padding: 16px;
-      text-align: center;
-    }
-    .avatar-placeholder strong {
+      object-position: center top;
       display: block;
-      font-size: 36px;
-      font-weight: 900;
-      color: var(--graphite);
-      margin-bottom: 4px;
-    }
-    .avatar-placeholder span {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--graphite);
-      opacity: 0.85;
-      display: block;
-    }
-    .photo-upload-hint {
-      font-size: 11px;
-      color: var(--azure);
-      background: rgba(255,255,255,0.08);
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 14px;
-      cursor: pointer;
-      border: 1px dashed rgba(94,140,168,0.5);
     }
     .profile-name {
       font-size: 22px;
@@ -875,18 +846,10 @@
           </div>
         </div>
 
-        <!-- Карточка профиля с возможностью подставить новое фото -->
+        <!-- Карточка профиля с фотографией -->
         <div class="profile-card">
-          <input type="file" id="photoInput" accept="image/*" style="display:none;">
-          <div class="avatar-wrap" onclick="document.getElementById('photoInput').click();" title="Нажми, чтобы примерить своё новое фото!">
-            <img id="avatarImg" src="images/photo.png" onerror="this.style.display='none'; document.getElementById('avatarPlaceholder').style.display='block';" onload="this.style.display='block'; document.getElementById('avatarPlaceholder').style.display='none';">
-            <div id="avatarPlaceholder" class="avatar-placeholder">
-              <strong>ЕИ</strong>
-              <span>Нажми сюда, чтобы примерить своё фото</span>
-            </div>
-          </div>
-          <div class="photo-upload-hint" onclick="document.getElementById('photoInput').click();">
-            📷 Примерить сгенерированное фото
+          <div class="avatar-wrap">
+            <img src="images/photo.jpg" alt="Елена Игошкина">
           </div>
           <div class="profile-name">Елена Игошкина</div>
           <div class="profile-role">Инженер-разработчик • Начальник технического отдела</div>
@@ -1360,21 +1323,7 @@
   </div>
 
   <script>
-    // 1. Загрузка фото для примерки прямо в браузере
-    document.getElementById('photoInput').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const img = document.getElementById('avatarImg');
-        img.src = ev.target.result;
-        img.style.display = 'block';
-        document.getElementById('avatarPlaceholder').style.display = 'none';
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // 2. Фильтрация кейсов портфолио
+    // 1. Фильтрация кейсов портфолио
     function filterCases(cat, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1388,7 +1337,7 @@
       });
     }
 
-    // 3. Модальное окно увеличения мокапов
+    // 2. Модальное окно увеличения мокапов
     function openLightbox(src) {
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightbox').classList.add('open');
